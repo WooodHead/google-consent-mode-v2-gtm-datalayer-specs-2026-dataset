@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Compliant EEA/UK/CH Consent Mode v2 Setup</title>
+
+  <!-- Step 1: Initialize dataLayer and gtag BEFORE GTM or any marketing pixel -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+
+    // Default denied for all 4 Consent Mode v2 ad/analytics signals in EEA/UK/CH
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      functionality_storage: 'granted',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      region: [
+        'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE',
+        'IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE',
+        'IS','LI','NO','GB','CH'
+      ],
+      wait_for_update: 500
+    });
+
+    // Redact ad click IDs when ad_storage is denied and enable cookieless URL passthrough
+    gtag('set', 'ads_data_redaction', true);
+    gtag('set', 'url_passthrough', true);
+  </script>
+
+  <!-- Step 2: Load Google Tag Manager AFTER default consent command -->
+  <script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-EXAMPLE01');
+  </script>
+
+  <!-- Step 3: CMP callback updates consent ONLY after explicit user opt-in -->
+  <script>
+    window.onUserConsentAccepted = function(choices) {
+      gtag('consent', 'update', {
+        ad_storage: choices.marketing ? 'granted' : 'denied',
+        analytics_storage: choices.analytics ? 'granted' : 'denied',
+        ad_user_data: choices.marketing ? 'granted' : 'denied',
+        ad_personalization: choices.marketing ? 'granted' : 'denied',
+        personalization_storage: choices.personalization ? 'granted' : 'denied'
+      });
+    };
+  </script>
+</head>
+<body>
+  <script>
+    // Step 4: Clean GA4 purchase push with ecommerce: null reset and SHA-256 hashed user_data
+    window.dataLayer.push({ ecommerce: null });
+    window.dataLayer.push({
+      event: 'purchase',
+      event_id: 'evt_2026_ord_90421',
+      ecommerce: {
+        transaction_id: 'ORD-2026-90421',
+        value: 149.00,
+        tax: 11.92,
+        shipping: 8.00,
+        currency: 'EUR',
+        items: [
+          {
+            item_id: 'SKU-401',
+            item_name: 'Annual Analytics Audit Kit',
+            price: 129.08,
+            quantity: 1
+          }
+        ]
+      },
+      user_data: {
+        sha256_email_address: 'b4c9a289323b21a01c3e940f150eb9b8c542587f1abfd8f0e1cc1ffc5e475514',
+        sha256_phone_number: '2f8e65a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0',
+        address: {
+          sha256_first_name: '2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae',
+          sha256_last_name: 'fcde2b2edba56bf408601fb721fe9b5c338d10ee429ea04fae5511b68fbf8fb9',
+          country: 'DE'
+        }
+      }
+    });
+  </script>
+</body>
+</html>

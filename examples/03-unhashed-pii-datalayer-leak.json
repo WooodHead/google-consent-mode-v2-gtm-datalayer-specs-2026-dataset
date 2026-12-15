@@ -1,0 +1,31 @@
+{
+  "exportFormatVersion": 2,
+  "fixture_purpose": "Intentional PII leak and missing ecommerce schema guardrails for automated audit testing",
+  "page_location": "https://shop.example.com/checkout/thank-you?order=ORD-7781&email=alice.smith@example.com&phone=%2B14155550199",
+  "dataLayer_events": [
+    {
+      "event": "purchase",
+      "note": "BUG: Missing prior { ecommerce: null } reset before purchase push",
+      "ecommerce": {
+        "transaction_id": "ORD-7781",
+        "value": 219.5,
+        "items": [
+          {
+            "item_id": "SKU-900",
+            "item_name": "Pro Widget Bundle",
+            "price": 219.5,
+            "quantity": 1
+          }
+        ]
+      },
+      "customer": {
+        "email": "alice.smith@example.com",
+        "phone_number": "+1-415-555-0199",
+        "first_name": "Alice",
+        "last_name": "Smith",
+        "street": "742 Evergreen Terrace",
+        "postal_code": "94107"
+      }
+    }
+  ]
+}

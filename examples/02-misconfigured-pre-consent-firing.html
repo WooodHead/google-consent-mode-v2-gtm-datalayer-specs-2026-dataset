@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Misconfigured Pre-Consent Tag Firing Example (Audit Fail)</title>
+
+  <!-- BUG 1: GTM container loads BEFORE any consent default command -->
+  <script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-BROKEN02');
+  </script>
+
+  <!-- BUG 2: Meta Pixel fires unconditionally before consent -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '123456789012345');
+    fbq('track', 'PageView');
+  </script>
+
+  <!-- BUG 3: TikTok Pixel fires unconditionally before consent -->
+  <script>
+    ttq.load('CEXAMPLEPIXEL02');
+    ttq.page();
+  </script>
+
+  <!-- BUG 4: Legacy v1 consent default placed TOO LATE, missing ad_user_data, ad_personalization, and wait_for_update -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'granted'
+    });
+  </script>
+</head>
+<body>
+  <p>Misconfigured pre-consent tag execution test fixture.</p>
+</body>
+</html>

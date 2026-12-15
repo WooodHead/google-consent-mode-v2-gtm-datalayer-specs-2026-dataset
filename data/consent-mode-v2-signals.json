@@ -1,0 +1,104 @@
+{
+  "dataset": "google-consent-mode-v2-signals",
+  "version": "2026.1",
+  "license": "MIT",
+  "record_count": 7,
+  "recommended_wait_for_update_ms": 500,
+  "redaction_flags": {
+    "ads_data_redaction": "When true and ad_storage is denied, ad click identifiers (gclid, dclid) are redacted from outbound requests and sent through cookieless domains.",
+    "url_passthrough": "When true and ad_storage/analytics_storage are denied, ad click parameters (gclid, dclid, gclsrc, _gl, wbraid) are passed via internal page URLs instead of cookies."
+  },
+  "signals": [
+    {
+      "parameter": "ad_storage",
+      "introduced_version": "v1",
+      "category": "advertising",
+      "eea_uk_ch_required_for_ads": "true",
+      "eea_uk_ch_default_state": "denied",
+      "updated_state_on_accept": "granted",
+      "basic_mode_denied_behavior": "Blocked: Google Ads and Floodlight tags do not fire and no requests are sent.",
+      "advanced_mode_denied_behavior": "Cookieless pings only: no advertising cookies read or written; conversion modeling enabled; gcs/gcd sent.",
+      "gcd_slot_index": 1,
+      "affected_google_tags": "Google Ads;Floodlight;GA4 Google signals",
+      "official_doc_url": "https://developers.google.com/tag-platform/security/concepts/consent-mode"
+    },
+    {
+      "parameter": "analytics_storage",
+      "introduced_version": "v1",
+      "category": "analytics",
+      "eea_uk_ch_required_for_ads": "false",
+      "eea_uk_ch_default_state": "denied",
+      "updated_state_on_accept": "granted",
+      "basic_mode_denied_behavior": "Blocked: GA4 tags do not fire until analytics_storage is granted.",
+      "advanced_mode_denied_behavior": "Cookieless measurement pings sent without _ga cookies; behavioral modeling fills reporting gaps.",
+      "gcd_slot_index": 2,
+      "affected_google_tags": "GA4",
+      "official_doc_url": "https://developers.google.com/tag-platform/security/concepts/consent-mode"
+    },
+    {
+      "parameter": "ad_user_data",
+      "introduced_version": "v2",
+      "category": "advertising",
+      "eea_uk_ch_required_for_ads": "true",
+      "eea_uk_ch_default_state": "denied",
+      "updated_state_on_accept": "granted",
+      "basic_mode_denied_behavior": "Blocked: no consented user data (including Enhanced Conversions or Customer Match) sent to Google Ads.",
+      "advanced_mode_denied_behavior": "No user-identifiable ad data attached to pings; Google Ads conversion measurement degrades to modeled aggregates.",
+      "gcd_slot_index": 3,
+      "affected_google_tags": "Google Ads;Floodlight;GA4 Ads Link",
+      "official_doc_url": "https://developers.google.com/tag-platform/security/guides/consent"
+    },
+    {
+      "parameter": "ad_personalization",
+      "introduced_version": "v2",
+      "category": "advertising",
+      "eea_uk_ch_required_for_ads": "true",
+      "eea_uk_ch_default_state": "denied",
+      "updated_state_on_accept": "granted",
+      "basic_mode_denied_behavior": "Blocked: remarketing audiences and personalized ad bids cannot populate for EEA/UK/CH users.",
+      "advanced_mode_denied_behavior": "Remarketing signals suppressed (`npa=1`); user excluded from personalized Google Ads audiences.",
+      "gcd_slot_index": 4,
+      "affected_google_tags": "Google Ads Remarketing;GA4 Audiences;Floodlight",
+      "official_doc_url": "https://developers.google.com/tag-platform/security/guides/consent"
+    },
+    {
+      "parameter": "functionality_storage",
+      "introduced_version": "v1",
+      "category": "functional",
+      "eea_uk_ch_required_for_ads": "false",
+      "eea_uk_ch_default_state": "granted",
+      "updated_state_on_accept": "granted",
+      "basic_mode_denied_behavior": "Tags requiring functionality_storage wait for explicit grant; strictly necessary UI prefs may be exempt.",
+      "advanced_mode_denied_behavior": "No functional preference cookies (e.g. language/currency selector) written by consent-aware GTM tags.",
+      "gcd_slot_index": 5,
+      "affected_google_tags": "GTM Custom Templates;Tag Checks",
+      "official_doc_url": "https://developers.google.com/tag-platform/tag-manager/templates/consent-apis"
+    },
+    {
+      "parameter": "personalization_storage",
+      "introduced_version": "v1",
+      "category": "personalization",
+      "eea_uk_ch_required_for_ads": "false",
+      "eea_uk_ch_default_state": "denied",
+      "updated_state_on_accept": "granted",
+      "basic_mode_denied_behavior": "Tags gated on personalization_storage (e.g. on-site recommendation widgets) remain blocked.",
+      "advanced_mode_denied_behavior": "No personalization cookies (e.g. video or product recommendation history) stored by consent-aware tags.",
+      "gcd_slot_index": 6,
+      "affected_google_tags": "GTM Custom Templates;Personalization Tags",
+      "official_doc_url": "https://developers.google.com/tag-platform/tag-manager/templates/consent-apis"
+    },
+    {
+      "parameter": "security_storage",
+      "introduced_version": "v1",
+      "category": "security",
+      "eea_uk_ch_required_for_ads": "false",
+      "eea_uk_ch_default_state": "granted",
+      "updated_state_on_accept": "granted",
+      "basic_mode_denied_behavior": "Normally granted by default for authentication, CSRF tokens, and fraud prevention under ePrivacy exemptions.",
+      "advanced_mode_denied_behavior": "Permits strictly necessary security storage (auth sessions, bot defense, CSRF) without opt-in banner.",
+      "gcd_slot_index": 7,
+      "affected_google_tags": "GTM Built-in Consent Checks;Security Tags",
+      "official_doc_url": "https://developers.google.com/tag-platform/tag-manager/templates/consent-apis"
+    }
+  ]
+}

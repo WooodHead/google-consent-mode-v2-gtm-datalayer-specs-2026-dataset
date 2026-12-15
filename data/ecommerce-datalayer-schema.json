@@ -1,0 +1,172 @@
+{
+  "dataset": "ecommerce-datalayer-schema-ga4-meta-tiktok",
+  "version": "2026.1",
+  "license": "MIT",
+  "event_count": 8,
+  "events": [
+    {
+      "funnel_stage": "1_discovery",
+      "ga4_event": "view_item_list",
+      "meta_pixel_event": "ViewContent",
+      "tiktok_pixel_event": "ViewContent",
+      "required_top_level_params": "ecommerce.items",
+      "recommended_top_level_params": "ecommerce.item_list_id;ecommerce.item_list_name",
+      "required_item_params": "item_id|item_name",
+      "requires_ecommerce_null_reset": "true",
+      "requires_value_and_currency": "false",
+      "dedup_key": "none",
+      "sha256_user_data_fields": "optional:email;phone_number",
+      "forbidden_raw_pii_keys": "email;phone;phone_number;first_name;last_name;street;postal_code",
+      "consent_signals_required": "analytics_storage"
+    },
+    {
+      "funnel_stage": "2_product_view",
+      "ga4_event": "view_item",
+      "meta_pixel_event": "ViewContent",
+      "tiktok_pixel_event": "ViewContent",
+      "required_top_level_params": "ecommerce.currency;ecommerce.value;ecommerce.items",
+      "recommended_top_level_params": "ecommerce.items[].price;ecommerce.items[].item_brand;ecommerce.items[].item_category",
+      "required_item_params": "item_id|item_name;price",
+      "requires_ecommerce_null_reset": "true",
+      "requires_value_and_currency": "true",
+      "dedup_key": "event_id (for CAPI/Events API)",
+      "sha256_user_data_fields": "optional:email;phone_number",
+      "forbidden_raw_pii_keys": "email;phone;phone_number;first_name;last_name;street;postal_code",
+      "consent_signals_required": "analytics_storage;ad_storage"
+    },
+    {
+      "funnel_stage": "3_cart_add",
+      "ga4_event": "add_to_cart",
+      "meta_pixel_event": "AddToCart",
+      "tiktok_pixel_event": "AddToCart",
+      "required_top_level_params": "ecommerce.currency;ecommerce.value;ecommerce.items",
+      "recommended_top_level_params": "ecommerce.items[].quantity;ecommerce.items[].price;ecommerce.items[].item_variant",
+      "required_item_params": "item_id|item_name;price;quantity",
+      "requires_ecommerce_null_reset": "true",
+      "requires_value_and_currency": "true",
+      "dedup_key": "event_id (for CAPI/Events API)",
+      "sha256_user_data_fields": "optional:email;phone_number",
+      "forbidden_raw_pii_keys": "email;phone;phone_number;first_name;last_name;street;postal_code",
+      "consent_signals_required": "analytics_storage;ad_storage;ad_user_data"
+    },
+    {
+      "funnel_stage": "4_cart_remove",
+      "ga4_event": "remove_from_cart",
+      "meta_pixel_event": "CustomEvent:RemoveFromCart",
+      "tiktok_pixel_event": "CustomEvent:RemoveFromCart",
+      "required_top_level_params": "ecommerce.currency;ecommerce.value;ecommerce.items",
+      "recommended_top_level_params": "ecommerce.items[].quantity;ecommerce.items[].price",
+      "required_item_params": "item_id|item_name;price;quantity",
+      "requires_ecommerce_null_reset": "true",
+      "requires_value_and_currency": "true",
+      "dedup_key": "none",
+      "sha256_user_data_fields": "none",
+      "forbidden_raw_pii_keys": "email;phone;phone_number;first_name;last_name;street;postal_code",
+      "consent_signals_required": "analytics_storage"
+    },
+    {
+      "funnel_stage": "5_checkout_start",
+      "ga4_event": "begin_checkout",
+      "meta_pixel_event": "InitiateCheckout",
+      "tiktok_pixel_event": "InitiateCheckout",
+      "required_top_level_params": "ecommerce.currency;ecommerce.value;ecommerce.items",
+      "recommended_top_level_params": "ecommerce.coupon",
+      "required_item_params": "item_id|item_name;price;quantity",
+      "requires_ecommerce_null_reset": "true",
+      "requires_value_and_currency": "true",
+      "dedup_key": "event_id (for CAPI/Events API)",
+      "sha256_user_data_fields": "sha256_email_address;sha256_phone_number",
+      "forbidden_raw_pii_keys": "email;phone;phone_number;first_name;last_name;street;postal_code",
+      "consent_signals_required": "analytics_storage;ad_storage;ad_user_data"
+    },
+    {
+      "funnel_stage": "6_shipping_info",
+      "ga4_event": "add_shipping_info",
+      "meta_pixel_event": "CustomEvent:AddShippingInfo",
+      "tiktok_pixel_event": "CustomEvent:AddShippingInfo",
+      "required_top_level_params": "ecommerce.currency;ecommerce.value;ecommerce.items",
+      "recommended_top_level_params": "ecommerce.shipping_tier;ecommerce.coupon",
+      "required_item_params": "item_id|item_name;price;quantity",
+      "requires_ecommerce_null_reset": "true",
+      "requires_value_and_currency": "true",
+      "dedup_key": "event_id",
+      "sha256_user_data_fields": "sha256_email_address;sha256_phone_number;address.sha256_first_name;address.sha256_last_name;address.sha256_street",
+      "forbidden_raw_pii_keys": "email;phone;phone_number;first_name;last_name;street;postal_code",
+      "consent_signals_required": "analytics_storage;ad_storage;ad_user_data"
+    },
+    {
+      "funnel_stage": "7_payment_info",
+      "ga4_event": "add_payment_info",
+      "meta_pixel_event": "AddPaymentInfo",
+      "tiktok_pixel_event": "AddPaymentInfo",
+      "required_top_level_params": "ecommerce.currency;ecommerce.value;ecommerce.items",
+      "recommended_top_level_params": "ecommerce.payment_type;ecommerce.coupon",
+      "required_item_params": "item_id|item_name;price;quantity",
+      "requires_ecommerce_null_reset": "true",
+      "requires_value_and_currency": "true",
+      "dedup_key": "event_id",
+      "sha256_user_data_fields": "sha256_email_address;sha256_phone_number;address.sha256_first_name;address.sha256_last_name;address.sha256_street",
+      "forbidden_raw_pii_keys": "email;phone;phone_number;first_name;last_name;street;postal_code",
+      "consent_signals_required": "analytics_storage;ad_storage;ad_user_data"
+    },
+    {
+      "funnel_stage": "8_purchase",
+      "ga4_event": "purchase",
+      "meta_pixel_event": "Purchase",
+      "tiktok_pixel_event": "CompletePayment",
+      "required_top_level_params": "ecommerce.transaction_id;ecommerce.currency;ecommerce.value;ecommerce.items",
+      "recommended_top_level_params": "ecommerce.tax;ecommerce.shipping;ecommerce.coupon;ecommerce.affiliation",
+      "required_item_params": "item_id|item_name;price;quantity",
+      "requires_ecommerce_null_reset": "true",
+      "requires_value_and_currency": "true",
+      "dedup_key": "transaction_id (GA4) + event_id (Meta CAPI / TikTok Events API)",
+      "sha256_user_data_fields": "sha256_email_address;sha256_phone_number;address.sha256_first_name;address.sha256_last_name;address.sha256_street;address.city;address.region;address.postal_code;address.country",
+      "forbidden_raw_pii_keys": "email;phone;phone_number;first_name;last_name;street;postal_code;card_number;ssn",
+      "consent_signals_required": "analytics_storage;ad_storage;ad_user_data;ad_personalization"
+    }
+  ],
+  "pii_hashing_requirements": [
+    {
+      "field": "email",
+      "ga4_enhanced_conversions_key": "sha256_email_address",
+      "meta_capi_key": "em",
+      "tiktok_events_api_key": "email",
+      "hash_algorithm": "SHA-256 (lowercase 64-char hex)",
+      "normalization_steps": [
+        "Trim leading and trailing whitespace",
+        "Convert entire string to lowercase",
+        "For gmail.com / googlemail.com (Google Ads Enhanced Conversions), remove dots before the @ symbol",
+        "Encode UTF-8 and compute SHA-256 hex digest"
+      ],
+      "ga4_raw_pii_policy": "Google Analytics Terms of Service strictly prohibit sending unhashed email addresses in GA4 event parameters or page URLs."
+    },
+    {
+      "field": "phone_number",
+      "ga4_enhanced_conversions_key": "sha256_phone_number",
+      "meta_capi_key": "ph",
+      "tiktok_events_api_key": "phone_number",
+      "hash_algorithm": "SHA-256 (lowercase 64-char hex)",
+      "normalization_steps": [
+        "Format in E.164 international standard with leading '+' and country code (e.g. +14155550199) for Google Ads and TikTok",
+        "For Meta CAPI (`ph`), strip '+' and all non-digits while keeping country code (e.g. 14155550199)",
+        "Remove spaces, hyphens, parentheses, and extensions before hashing",
+        "Encode UTF-8 and compute SHA-256 hex digest"
+      ],
+      "ga4_raw_pii_policy": "Never transmit raw telephone numbers in GA4 custom dimensions, event params, or URL query strings."
+    },
+    {
+      "field": "address",
+      "ga4_enhanced_conversions_key": "address.sha256_first_name; address.sha256_last_name; address.sha256_street (city, region, postal_code, country unhashed in Google Enhanced Conversions; hashed in Meta CAPI ct/st/zp/country)",
+      "meta_capi_key": "fn, ln, ct, st, zp, country",
+      "tiktok_events_api_key": "external_id (optional)",
+      "hash_algorithm": "SHA-256 (lowercase 64-char hex)",
+      "normalization_steps": [
+        "Trim leading and trailing whitespace on first_name, last_name, and street",
+        "Convert to lowercase before SHA-256 hashing",
+        "Keep ISO 3166-1 alpha-2 country code (e.g. US, DE, GB) normalized consistently per platform spec",
+        "Never expose full street addresses or recipient names in raw GA4 dataLayer keys"
+      ],
+      "ga4_raw_pii_policy": "Never send unhashed personal names or street addresses to GA4 measurement endpoints."
+    }
+  ]
+}
