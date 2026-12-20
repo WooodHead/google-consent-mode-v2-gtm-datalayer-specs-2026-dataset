@@ -102,3 +102,11 @@ This dataset documents public technical specifications and does not constitute l
 16. UK Legislation — [PECR 2003 Regulation 6 (Storage and Access to Information)](https://www.legislation.gov.uk/uksi/2003/2426/regulation/6)
 17. Swiss Federal Portal (Fedlex) — [Federal Act on Data Protection (FADP)](https://www.fedlex.admin.ch/eli/cc/2022/491/en)
 18. IETF — [RFC 6234: US Secure Hash Algorithms (SHA-256)](https://datatracker.ietf.org/doc/html/rfc6234)
+
+---
+
+## More Open Datasets & WindSeed All-Access Pro
+
+- **[2026 Verified 500 Paid Micro-SaaS Database](https://windseed.app/niche-database?from=gh-gtm-dataset)** — Live pricing tiers, billing models & backlink signals (25-row free preview + CSV/JSON).
+- **[2026 Verified 300 Paid Chrome Extensions & iOS Apps](https://windseed.app/app-niches-database?from=gh-gtm-dataset)** — Paid extensions & US paid iOS apps with 60 under-4.2★ opportunity gaps.
+- **[WindSeed All-Access Pro ($9 One-Time)](https://windseed.app/pricing?from=gh-gtm-dataset)** — Early-bird lifetime pass unlocking Pro exports across 35+ local web tools and both 2026 CSV databases.
